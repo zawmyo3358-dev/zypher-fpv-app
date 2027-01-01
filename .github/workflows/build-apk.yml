@@ -1,38 +1,58 @@
 name: Build APK from index.html
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main" ]
-  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: 20
+
       - uses: actions/setup-java@v4
         with:
-          distribution: "temurin"
-          java-version: "21"
+          distribution: temurin
+          java-version: 17
+
       - name: Setup Capacitor & copy index.html
         run: |
           mkdir -p www
           cp index.html www/index.html
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Zypher Fix" "com.zypher.fpv.fix" --web-dir www
-
+          npx cap init "Zypher Fix" "com.zypher.fieldkit.v2" --web-dir www
           npx cap add android
-          npx cap sync android
-      - name: Build Debug APK
-        working-directory: android
+
+      - name: Set separate app name and package ID
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+          sed -i 's/namespace ".*"/namespace "com.zypher.fieldkit.v2"/' android/app/build.gradle
+          sed -i 's/applicationId ".*"/applicationId "com.zypher.fieldkit.v2"/' android/app/build.gradle
+          if grep -q 'package=' android/app/src/main/AndroidManifest.xml; then
+            sed -i 's/package="[^"]*"/package="com.zypher.fieldkit.v2"/' android/app/src/main/AndroidManifest.xml
+          fi
+          cat << 'EOF' > android/app/src/main/res/values/strings.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <string name="app_name">Zypher Fix</string>
+            <string name="title_activity_main">Zypher Fix</string>
+            <string name="package_name">com.zypher.fieldkit.v2</string>
+            <string name="custom_url_scheme">com.zypher.fieldkit.v2</string>
+          </resources>
+          EOF
+
+      - name: Sync and build debug APK
+        run: |
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: zypher-fpv-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
