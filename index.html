@@ -3,225 +3,267 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zypher FPV Field Kit</title>
+  <title>Zypher FPV — ဗီဒီယိုလှိုင်း ဇယား</title>
   <style>
-    body { font-family: system-ui, sans-serif; background:#07111a; color:#e6eef7; margin:0; padding:18px; }
-    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
-    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
-    .tab { padding:10px; border-radius:10px; border:1px solid #244056; background:#0c1b29; color:#cbd5e1; font-weight:700; cursor:pointer; }
-    .tab.active { background:#06b6d4; color:#04131a; border-color:#06b6d4; }
-    .controls { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-    input, select, button { padding:9px 12px; border-radius:8px; border:1px solid #28465e; background:#0d1e2d; color:#fff; }
-    .pill { padding:6px 12px; border-radius:999px; font-weight:700; font-size:13px; }
-    .lang { background:#10b981; color:#041812; border:none; cursor:pointer; }
-    .ready { background:#65a30d; color:#0d1702; }
-    .card { border:1px solid #1e3a4f; background:#0b1824; border-radius:12px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
-    .meta { font-size:11px; color:#7dd3fc; text-transform:uppercase; }
-    .title { font-weight:700; color:#38bdf8; font-size:16px; margin-top:2px; }
-    .note { color:#cbd5e1; font-size:14px; margin:5px 0 8px; line-height:1.5; }
-    code { display:inline-block; background:#050b11; color:#fde68a; padding:6px 10px; border-radius:7px; }
-    .copy { background:#0d9488; color:#fff; border:none; font-weight:700; cursor:pointer; min-width:74px; }
-    .toast { position:fixed; bottom:18px; right:18px; background:#10b981; color:#041812; padding:10px 14px; border-radius:8px; font-weight:700; display:none; }
-    .panel { display:none; border:1px solid #1e3a4f; background:#0b1824; border-radius:12px; padding:16px; }
-    .panel.active { display:block; }
+    :root {
+      --bg: #0e131a;
+      --card: #17202c;
+      --card2: #1f2b3b;
+      --text: #f1f5f9;
+      --muted: #b0c0d6;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); line-height: 1.55; }
+    h1 { margin: 0 0 4px; font-size: 21px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    .box {
+      background: var(--card);
+      border: 1px solid #283649;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .box-title { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .guide-list { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--text); }
+    .guide-list li { margin-bottom: 6px; }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #fde68a;
+      margin-top: 8px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #32435a;
+      background: var(--card2);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .bands { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #32435a;
+      background: var(--card2);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.active { background: var(--accent); color: #06111a; border-color: var(--accent); font-weight: 700; }
+    .check-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .status { margin-top: 8px; font-size: 13.5px; padding: 9px 11px; border-radius: 8px; background: #0c1722; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
+    .ch-card {
+      background: var(--card);
+      border: 1px solid #283649;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .ch-top { display: flex; justify-content: space-between; align-items: center; }
+    .code { font-size: 17px; font-weight: 700; color: var(--accent); }
+    .mhz { font-size: 15px; font-weight: 600; margin-top: 4px; }
+    .note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .copy {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px;
+      border-radius: 8px;
+      border: none;
+      background: #28384e;
+      color: var(--text);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <div class="top">
-    <h2 style="margin:0;">Zypher FPV Field Kit</h2>
-    <div style="display:flex; gap:8px; align-items:center;">
-      <button class="pill lang" id="langBtn">EN / မြန်မာ</button>
-      <span class="pill ready" id="countBadge">59 / 59</span>
+  <h1>ဗီဒီယိုလှိုင်း ဇယား (VTX)</h1>
+  <div class="sub">အင်တာနက်မလိုဘဲ လှိုင်းနှုန်းရှာရန်၊ ယှဉ်စစ်ရန်နှင့် သဘောတရားနားလည်ရန်</div>
+
+  <div class="box">
+    <div class="box-title">အတိုချုပ် ရှင်းလင်းချက်</div>
+    <ul class="guide-list">
+      <li><strong>Raceband (R1–R8):</strong> အဖွဲ့လိုက်ပျံတဲ့အခါ လှိုင်းအကွာအဝေး ညီညာအောင် အများဆုံးသုံးတဲ့ 5.8GHz လှိုင်းစုပါ။</li>
+      <li><strong>5.8GHz vs 1.2GHz:</strong> 5.8GHz က ရုပ်ကြည်လင်ပြီး အရွယ်အစားသေးပေမယ့် သစ်ပင်/တောင်ကုန်း ကွယ်ရင် အားပျော့တတ်တယ်။ 1.2GHz က အကွယ်အကာ ကျော်နိုင်ပေမယ့် 915MHz ထိန်းချုပ်လှိုင်းနဲ့ နီးရင် ထပ်နိုင်ပါတယ်။</li>
+      <li><strong>လှိုင်းမထပ်အောင် ဘယ်လိုရွေးမလဲ:</strong> အနည်းဆုံး <strong>35–40 MHz</strong> လောက် ကွာတဲ့ လှိုင်းနှစ်ခု ခွဲသုံးတာ ပိုစိတ်ချရပါတယ်။</li>
+    </ul>
+    <div class="warn-box">
+      <strong>သတိပြုရန်:</strong> အင်တင်နာ မတပ်ဘဲ VTX ကို မီးမကျွေးပါနှင့် (အထူးသဖြင့် ပါဝါမြင့် VTX များ ပျက်စီးနိုင်သည်)။ စမ်းသပ်ချိန်မှာ ပါဝါအနည်းဆုံးနဲ့ စတင်ပါ။
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="cli">1. Fix &amp; CLI</button>
-    <button class="tab" data-tab="chk">2. Checklist</button>
-    <button class="tab" data-tab="bat">3. Battery Calc</button>
+  <div class="box">
+    <div class="box-title">လှိုင်းရှာဖွေရန်</div>
+    <input id="q" placeholder="ဥပမာ — R1, 5865, 1280, Raceband ရှာပါ..." />
+    <div id="bandBtns" class="bands"></div>
   </div>
 
-  <div class="panel active" id="tab-cli">
-    <div class="controls">
-      <input id="search" placeholder="Search: status, serial, gps, vtx, servo..." style="flex:1; min-width:220px;" />
-      <select id="cat"></select>
+  <div class="box">
+    <div class="box-title">လှိုင်းထပ်မထပ် စစ်ဆေးရန် (၂ ခု ယှဉ်ကြည့်)</div>
+    <div class="sub" style="margin-bottom:6px;">ဒရုန်း ၂ စင်း (သို့မဟုတ် ကိုယ့်လှိုင်းနဲ့ အဖော်လှိုင်း) ကို ရွေးပြီး ကြည့်ပါ</div>
+    <div class="check-row">
+      <select id="chA"></select>
+      <select id="chB"></select>
     </div>
-    <div id="list"></div>
+    <div id="diffStatus" class="status"></div>
   </div>
 
-  <div class="panel" id="tab-chk">
-    <label><input type="checkbox" class="chk" /> Prop ဖြုတ်ထားပြီး / Props off</label><br /><br />
-    <label><input type="checkbox" class="chk" /> USB ဖြုတ်ပြီး battery / smoke stopper စစ်ပြီး</label><br /><br />
-    <label><input type="checkbox" class="chk" /> ELRS link &amp; failsafe tested</label><br /><br />
-    <label><input type="checkbox" class="chk" /> GPS lock &amp; rescue altitude set</label><br /><br />
-    <label><input type="checkbox" class="chk" /> VTX channel &amp; pitmode verified</label><br /><br />
-    <label><input type="checkbox" class="chk" /> Backup `diff all` saved</label>
-  </div>
-
-  <div class="panel" id="tab-bat">
-    <label>Cells (S): <input id="cells" type="number" value="6" min="1" max="12" style="width:80px;" /></label>
-    <label style="margin-left:12px;">Per-cell (V): <input id="perCell" type="number" step="0.01" value="3.80" style="width:90px;" /></label>
-    <p id="packOut" style="margin-top:12px; font-weight:700; color:#5eead4;"></p>
-  </div>
-
-  <div class="toast" id="toast">Copied!</div>
+  <div id="list" class="grid"></div>
 
   <script>
-    const GROUPS = [
-      { id:"arm", label:{ my:"Arm / Diagnostics", en:"Arm / Diagnostics" }, items:[
-        { title:"status", cmd:"status", my:"ဘာလုပ်ဖို့: FC အလုပ်လုပ်နေလား၊ CPU ဝန်ပိနေလား၊ arm မရစေတဲ့ flag ဘာတက်နေလဲ တစ်နေရာတည်း စစ်ဖို့ (USB ဖြုတ်ပြီး smoke stopper/battery နဲ့ စစ်ချိန်အသုံးများတယ်)။", en:"Why run: Check FC state, CPU load, and active arming disable flags in one place." },
-        { title:"tasks", cmd:"tasks", my:"ဘာလုပ်ဖို့: Gyro, PID, RX, GPS loop တွေ နှေးနေလား၊ CPU overload ကြောင့် lag/failsafe ဖြစ်နိုင်လား စစ်ဖို့။", en:"Why run: Check scheduler rates and CPU load so gyro/PID/RX loops do not lag." },
-        { title:"get arming_disable_flags", cmd:"get arming_disable_flags", my:"ဘာလုပ်ဖို့: Arm ပိတ်ထားတဲ့ အကြောင်းရင်း flag တွေကို code အတိုင်း တိုက်ရိုက်ဖတ်ဖို့။", en:"Why run: Read the exact active arming disable flags." },
-        { title:"get arming_disable_flags_limit", cmd:"get arming_disable_flags_limit", my:"ဘာလုပ်ဖို့: Arm block flag limit ပြင်ထားမထားနဲ့ safety check ကျော်ထားလား စစ်ဖို့။", en:"Why run: Verify the flag limit and whether safety checks were altered." },
-        { title:"get small_angle", cmd:"get small_angle", my:"ဘာလုပ်ဖို့: Drone စောင်းနေလို့ arm မရတာလား၊ angle limit ဘယ်လောက် သတ်မှတ်ထားလဲ စစ်ဖို့။", en:"Why run: Check max allowed tilt angle when arming on uneven ground." },
-        { title:"get crash_recovery", cmd:"get crash_recovery", my:"ဘာလုပ်ဖို့: ပြုတ်ကျပြီးနောက် gyro spike မှာ motor ပြန်ထိန်းနိုင်မနိုင် စစ်ဖို့။", en:"Why run: Check crash recovery behavior after impacts or gyro spikes." },
-        { title:"feature AIRMODE", cmd:"feature AIRMODE", my:"ဘာလုပ်ဖို့: Throttle ချထားချိန် ထိန်းချုပ်မှုမပျောက်အောင် Air Mode ဖွင့်/ပိတ် စစ်ဖို့။", en:"Why run: Check or toggle Air Mode so attitude control stays active at low throttle." }
-      ]},
-      { id:"rx", label:{ my:"RX / ELRS / Serial", en:"RX / ELRS / Serial" }, items:[
-        { title:"serial", cmd:"serial", my:"ဘာလုပ်ဖို့: UART1, UART2, UART3... တွေမှာ ELRS/GPS/VTX ဘာတွေ ချိတ်ထားလဲ၊ TX/RX port မှားနေလား၊ port ချင်း ထပ်နေလား စစ်ပြီး ပြင်ဖို့။", en:"Why run: Inspect UART TX/RX assignments and conflicts for ELRS, GPS, and VTX." },
-        { title:"get serialrx_provider", cmd:"get serialrx_provider", my:"ဘာလုပ်ဖို့: Radio နဲ့ bind ဖြစ်ပြီးသားပေမဲ့ Betaflight ထဲ stick မလှုပ်ရင် CRSF/SBUS protocol မှားနေလား စစ်ဖို့။", en:"Why run: Verify CRSF/SBUS serial RX protocol if bound but sticks do not move." },
-        { title:"get map", cmd:"get map", my:"ဘာလုပ်ဖို့: Roll/Pitch/Yaw/Throttle stick တွေ မှားလှုပ်နေရင် AETR/TAER channel အစီအစဉ် စစ်ဖို့။", en:"Why run: Check AETR/TAER channel mapping when stick axes are swapped." },
-        { title:"get rssi_channel", cmd:"get rssi_channel", my:"ဘာလုပ်ဖို့: Signal/RSSI telemetry ကို မှန်ကန်တဲ့ channel ကနေ ဖတ်နေမနေ စစ်ဖို့။", en:"Why run: Check which channel index is assigned for RSSI." },
-        { title:"feature TELEMETRY", cmd:"feature TELEMETRY", my:"ဘာလုပ်ဖို့: Goggle/Radio ဘက်ကို signal နဲ့ battery/sensor data ပြန်ပို့ဖို့ telemetry ပိတ်ထားလား စစ်ဖို့။", en:"Why run: Check or toggle telemetry output back to the radio/goggles." }
-      ]},
-      { id:"vtx", label:{ my:"VTX / OSD", en:"VTX / OSD" }, items:[
-        { title:"vtx", cmd:"vtx", my:"ဘာလုပ်ဖို့: ဗီဒီယိုပုံမလာတာ သို့ power နည်းတာက pitmode/VTX table ကြောင့်လား စစ်ဖို့။", en:"Why run: Check VTX band, channel, power, pitmode, and table status." },
-        { title:"get vtx_band", cmd:"get vtx_band", my:"ဘာလုပ်ဖို့: Goggle နဲ့ band ကိုက်မကိုက် စစ်ဖို့။", en:"Why run: Verify configured VTX band." },
-        { title:"get vtx_channel", cmd:"get vtx_channel", my:"ဘာလုပ်ဖို့: Channel မှားနေလား၊ interference ရှိလား စစ်ဖို့။", en:"Why run: Verify configured VTX channel." },
-        { title:"get vtx_power", cmd:"get vtx_power", my:"ဘာလုပ်ဖို့: Range တိုနေချိန် VTX output power လျှော့ထားမထား စစ်ဖို့။", en:"Why run: Check if VTX power level is lowered." },
-        { title:"feature OSD", cmd:"feature OSD", my:"ဘာလုပ်ဖို့: ဗီဒီယိုပုံလာပေမဲ့ voltage/link စာသား မပေါ်ရင် OSD ပိတ်ထားလား စစ်ဖို့။", en:"Why run: Check or toggle OSD overlay on video feed." }
-      ]},
-      { id:"esc", label:{ my:"ESC / Motor / Gyro", en:"ESC / Motor / Gyro" }, items:[
-        { title:"get motor_pwm_protocol", cmd:"get motor_pwm_protocol", my:"ဘာလုပ်ဖို့: Motor မလည်တာ သို့ desync ဖြစ်တာက DShot/PWM protocol ကြောင့်လား စစ်ဖို့။", en:"Why run: Confirm DShot/PWM motor protocol matches ESCs." },
-        { title:"get yaw_motors_reversed", cmd:"get yaw_motors_reversed", my:"ဘာလုပ်ဖို့: Prop လည်လားရာ ပြောင်းပြန်ဖြစ်ပြီး flip/crash မဖြစ်အောင် စစ်ဖို့။", en:"Why run: Check yaw motor direction reversal before flight." },
-        { title:"get gyro_sync_denom", cmd:"get gyro_sync_denom", my:"ဘာလုပ်ဖို့: Gyro sampling divisor မှန်မမှန် စစ်ဖို့။", en:"Why run: Check gyro sampling denominator." },
-        { title:"get pid_process_denom", cmd:"get pid_process_denom", my:"ဘာလုပ်ဖို့: PID loop rate နဲ့ FC CPU ခံနိုင်ရည် ကိုက်မကိုက် စစ်ဖို့။", en:"Why run: Check PID loop denominator against FC load." },
-        { title:"get dshot_bidir", cmd:"get dshot_bidir", my:"ဘာလုပ်ဖို့: RPM filter နဲ့ motor health အတွက် bidirectional DShot ဖွင့်/ပိတ် စစ်ဖို့။", en:"Why run: Verify bidirectional DShot for RPM filtering." }
-      ]},
-      { id:"gps", label:{ my:"GPS / Mag / Baro", en:"GPS / Mag / Baro" }, items:[
-        { title:"get gps_provider", cmd:"get gps_provider", my:"ဘာလုပ်ဖို့: GPS lock မမိရင် UBLOX/NMEA/MSP protocol မှန်မမှန် စစ်ဖို့။", en:"Why run: Check GPS protocol (UBLOX/NMEA/MSP)." },
-        { title:"feature GPS", cmd:"feature GPS", my:"ဘာလုပ်ဖို့: GPS တပ်ထားလျက် firmware ထဲ ပိတ်ထားမထား စစ်ဖို့။", en:"Why run: Check or enable GPS feature." },
-        { title:"get mag_hardware", cmd:"get mag_hardware", my:"ဘာလုပ်ဖို့: Compass မှားပြပြီး heading လွဲနေမနေ စစ်ဖို့။", en:"Why run: Check magnetometer hardware detection." },
-        { title:"get baro_hardware", cmd:"get baro_hardware", my:"ဘာလုပ်ဖို့: Altitude hold/rescue အတွက် barometer သိမသိ စစ်ဖို့။", en:"Why run: Check barometer hardware detection." }
-      ]},
-      { id:"servo", label:{ my:"Servo / Resource", en:"Servo / Resource" }, items:[
-        { title:"feature SERVO_TILT", cmd:"feature SERVO_TILT", my:"ဘာလုပ်ဖို့: Camera/gimbal servo output ဖွင့်ထားမထား စစ်ဖို့။", en:"Why run: Check or enable servo tilt output." },
-        { title:"set servo_pwm_rate = 50", cmd:"set servo_pwm_rate = 50", my:"ဘာလုပ်ဖို့: Servo တွေ မပူဘဲ 50Hz နဲ့ မှန်မှန်လည်စေဖို့ သတ်မှတ်ဖို့။", en:"Why run: Set standard 50Hz PWM rate for servos." },
-        { title:"servo 0 1000 2000 1500", cmd:"servo 0 1000 2000 1500", my:"ဘာလုပ်ဖို့: Servo 0 ရဲ့ min/max/center ညှိပြီး gear မပျက်စီးအောင် ထိန်းဖို့။", en:"Why run: Configure servo 0 min, max, and center endpoints." },
-        { title:"get servo", cmd:"get servo", my:"ဘာလုပ်ဖို့: လက်ရှိ servo range setting မှန်မမှန် ပြန်စစ်ဖို့။", en:"Why run: Inspect current servo settings." },
-        { title:"aux", cmd:"aux", my:"ဘာလုပ်ဖို့: Arm/Angle/Rescue switch range ချင်း ထပ်နေလား ကြည့်ဖို့။", en:"Why run: Check AUX mode range mappings and overlaps." },
-        { title:"resource show", cmd:"resource show", my:"ဘာလုပ်ဖို့: Custom wiring/remap လုပ်ချိန် FC pin ချင်း ထပ်နေလား စစ်ဖို့။", en:"Why run: Inspect pin/resource assignments and conflicts." }
-      ]},
-      { id:"bat", label:{ my:"Battery / Power", en:"Battery / Power" }, items:[
-        { title:"get vbat_min_cell_voltage", cmd:"get vbat_min_cell_voltage", my:"ဘာလုပ်ဖို့: Low voltage warning/land limit မှန်မမှန် စစ်ဖို့။", en:"Why run: Check minimum per-cell voltage limit." },
-        { title:"get vbat_warning_cell_voltage", cmd:"get vbat_warning_cell_voltage", my:"ဘာလုပ်ဖို့: Battery မကုန်ခင် ကြိုတင်သတိပေးချက် မှန်မမှန် စစ်ဖို့။", en:"Why run: Check warning per-cell voltage." },
-        { title:"get ibata_scale", cmd:"get ibata_scale", my:"ဘာလုပ်ဖို့: mAh/current consumption မှားပြရင် scale စစ်ဖို့။", en:"Why run: Check current sensor calibration scale." },
-        { title:"get vbat_scale", cmd:"get vbat_scale", my:"ဘာလုပ်ဖို့: Multimeter နဲ့ voltage ကွာနေရင် scale ညှိဖို့ စစ်ဖို့။", en:"Why run: Check voltage sensor calibration scale." },
-        { title:"get battery_meter_type", cmd:"get battery_meter_type", my:"ဘာလုပ်ဖို့: FC ADC နဲ့ ESC sensor ဘယ်ဟာကို ဖတ်နေလဲ စစ်ဖို့။", en:"Why run: Confirm battery voltage/current source." }
-      ]},
-      { id:"rescue", label:{ my:"GPS Rescue", en:"GPS Rescue" }, items:[
-        { title:"get gps_rescue_min_sats", cmd:"get gps_rescue_min_sats", my:"ဘာလုပ်ဖို့: Satellite မလုံလောက်ဘဲ RTH ဝင်ပြီး ပျောက်မသွားအောင် စစ်ဖို့။", en:"Why run: Check minimum satellites required for GPS Rescue." },
-        { title:"get gps_rescue_return_altitude", cmd:"get gps_rescue_return_altitude", my:"ဘာလုပ်ဖို့: သစ်ပင်/အဆောက်အဦး မတိုက်မိအောင် ပြန်လာမယ့် အမြင့် စစ်ဖို့။", en:"Why run: Check GPS Rescue return altitude." },
-        { title:"get gps_rescue_initial_climb", cmd:"get gps_rescue_initial_climb", my:"ဘာလုပ်ဖို့: Rescue စတက်ချိန် အမြင့်လုံလောက်မှု စစ်ဖို့။", en:"Why run: Check initial climb altitude during Rescue." },
-        { title:"get gps_rescue_sanity_checks", cmd:"get gps_rescue_sanity_checks", my:"ဘာလုပ်ဖို့: GPS data ယိုယွင်းချိန် safety check ပိတ်ထားလား စစ်ဖို့။", en:"Why run: Check GPS Rescue sanity check mode." }
-      ]},
-      { id:"pid", label:{ my:"PID / Filters / Rates", en:"PID / Filters / Rates" }, items:[
-        { title:"get gyro_lpf1_static_hz", cmd:"get gyro_lpf1_static_hz", my:"ဘာလုပ်ဖို့: Motor/frame noise ကြောင့် gyro filter ဘယ်လောက် ဖြတ်ထားလဲ စစ်ဖို့။", en:"Why run: Check gyro LPF1 static cutoff frequency." },
-        { title:"get dterm_lpf1_static_hz", cmd:"get dterm_lpf1_static_hz", my:"ဘာလုပ်ဖို့: D-term noise ကြောင့် motor ပူနေရင် filter စစ်ဖို့။", en:"Why run: Check D-term LPF1 static cutoff frequency." },
-        { title:"get dyn_notch_count", cmd:"get dyn_notch_count", my:"ဘာလုပ်ဖို့: Resonance peak ဖယ်ရှားတဲ့ notch အရေအတွက် စစ်ဖို့။", en:"Why run: Check dynamic notch filter count." },
-        { title:"get dyn_notch_q", cmd:"get dyn_notch_q", my:"ဘာလုပ်ဖို့: Notch filter ကျဉ်း/ကျယ် ချိန်ညှိမှု စစ်ဖို့။", en:"Why run: Check dynamic notch Q factor." },
-        { title:"get rates_type", cmd:"get rates_type", my:"ဘာလုပ်ဖို့: Stick sensitivity က Actual/Betaflight/KISS ဘယ် curve သုံးလဲ စစ်ဖို့။", en:"Why run: Check active rates curve type." }
-      ]},
-      { id:"io", label:{ my:"Beeper / LED / Failsafe", en:"Beeper / LED / Failsafe" }, items:[
-        { title:"beeper", cmd:"beeper", my:"ဘာလုပ်ဖို့: ပြုတ်ကျချိန် ရှာရလွယ်အောင် beeper ဘာတွေ ပိတ်ထားလဲ စစ်ဖို့။", en:"Why run: Inspect enabled/disabled beeper conditions." },
-        { title:"led", cmd:"led", my:"ဘာလုပ်ဖို့: LED strip အရောင်/အချက်ပြ mapping စစ်ဖို့။", en:"Why run: Inspect LED strip assignments." },
-        { title:"feature LED_STRIP", cmd:"feature LED_STRIP", my:"ဘာလုပ်ဖို့: LED output ဖွင့်ထားမထား စစ်ဖို့။", en:"Why run: Check or toggle LED_STRIP feature." },
-        { title:"get failsafe_delay", cmd:"get failsafe_delay", my:"ဘာလုပ်ဖို့: Signal ခဏပြတ်တိုင်း failsafe မဝင်အောင် delay စစ်ဖို့။", en:"Why run: Check failsafe trigger delay." },
-        { title:"get failsafe_off_delay", cmd:"get failsafe_off_delay", my:"ဘာလုပ်ဖို့: Failsafe ပြီးနောက် disarm/shutdown ကြာချိန် စစ်ဖို့။", en:"Why run: Check failsafe off delay." }
-      ]},
-      { id:"bb", label:{ my:"Blackbox", en:"Blackbox" }, items:[
-        { title:"feature BLACKBOX", cmd:"feature BLACKBOX", my:"ဘာလုပ်ဖို့: Crash သို့ vibration ဇစ်မြစ်ကို log ပြန်ကြည့်နိုင်ဖို့ ဖွင့်/ပိတ် စစ်ဖို့။", en:"Why run: Check or toggle Blackbox logging." },
-        { title:"get failsafe_procedure", cmd:"get failsafe_procedure", my:"ဘာလုပ်ဖို့: Signal ပြတ်ရင် DROP/LAND/GPS_RESCUE ဘာလုပ်မလဲ စစ်ဖို့။", en:"Why run: Verify failsafe action procedure." }
-      ]},
-      { id:"sys", label:{ my:"System / Backup / Save", en:"System / Backup / Save" }, items:[
-        { title:"version", cmd:"version", my:"ဘာလုပ်ဖို့: Firmware version နဲ့ FC target ကိုက်မကိုက် preset မထည့်ခင် စစ်ဖို့။", en:"Why run: Check firmware version and FC target." },
-        { title:"feature", cmd:"feature", my:"ဘာလုပ်ဖို့: ဖွင့်/ပိတ်ထားတဲ့ feature စာရင်းအကုန် ကြည့်ဖို့။", en:"Why run: List all enabled/disabled features." },
-        { title:"diff all", cmd:"diff all", my:"ဘာလုပ်ဖို့: ပြင်ဆင်မှု မလုပ်ခင် setting အပြောင်းအလဲအကုန် backup သိမ်းဖို့။", en:"Why run: Export full modified config backup." },
-        { title:"diff", cmd:"diff", my:"ဘာလုပ်ဖို့: Default နဲ့ ကွာခြားတဲ့ main config ကို အမြန်စစ်ဖို့။", en:"Why run: View master config diff." },
-        { title:"dump", cmd:"dump", my:"ဘာလုပ်ဖို့: Troubleshooting/support အတွက် config အပြည့်အစုံ ထုတ်ဖို့။", en:"Why run: Dump complete FC configuration." },
-        { title:"save", cmd:"save", my:"ဘာလုပ်ဖို့: CLI ထဲ ပြင်ထားတာတွေ သိမ်းပြီး FC ကို reboot လုပ်ဖို့။", en:"Why run: Save changes to FC and reboot." }
-      ]}
+    const DATA = [
+      { band: "R", ch: 1, mhz: 5658, note: "အနိမ့်ပိုင်း — ရှင်းလင်းရင် အကွာအဝေးကောင်း" },
+      { band: "R", ch: 2, mhz: 5695, note: "Raceband 2 — ပုံမှန်အသုံးများ" },
+      { band: "R", ch: 3, mhz: 5732, note: "Raceband 3 — ပုံမှန်အသုံးများ" },
+      { band: "R", ch: 4, mhz: 5769, note: "Raceband 4 — အလယ်ပိုင်း" },
+      { band: "R", ch: 5, mhz: 5806, note: "Raceband 5 — အများဆုံးသုံးလေ့ရှိ" },
+      { band: "R", ch: 6, mhz: 5843, note: "Raceband 6 — ရှင်းလင်းမှုကောင်း" },
+      { band: "R", ch: 7, mhz: 5880, note: "Raceband 7 — F8 နဲ့ လှိုင်းတူ" },
+      { band: "R", ch: 8, mhz: 5917, note: "အမြင့်ပိုင်း — အချို့ goggles မှာ မမိတတ်" },
+
+      { band: "F", ch: 1, mhz: 5740, note: "FatShark 1" },
+      { band: "F", ch: 2, mhz: 5760, note: "FatShark 2" },
+      { band: "F", ch: 3, mhz: 5780, note: "FatShark 3" },
+      { band: "F", ch: 4, mhz: 5800, note: "FatShark 4" },
+      { band: "F", ch: 5, mhz: 5820, note: "FatShark 5" },
+      { band: "F", ch: 6, mhz: 5840, note: "FatShark 6" },
+      { band: "F", ch: 7, mhz: 5860, note: "FatShark 7" },
+      { band: "F", ch: 8, mhz: 5880, note: "FatShark 8 — R7 နဲ့ လှိုင်းတူ" },
+
+      { band: "E", ch: 1, mhz: 5705, note: "E Band 1" },
+      { band: "E", ch: 2, mhz: 5685, note: "E Band 2" },
+      { band: "E", ch: 3, mhz: 5665, note: "E Band 3" },
+      { band: "E", ch: 4, mhz: 5645, note: "E Band 4 — အလွန်နိမ့်ပိုင်း" },
+      { band: "E", ch: 5, mhz: 5885, note: "E Band 5" },
+      { band: "E", ch: 6, mhz: 5905, note: "E Band 6" },
+      { band: "E", ch: 7, mhz: 5925, note: "E Band 7" },
+      { band: "E", ch: 8, mhz: 5945, note: "E Band 8 — ဒေသအလိုက် ကန့်သတ်နိုင်" },
+
+      { band: "A", ch: 1, mhz: 5865, note: "A Band 1" },
+      { band: "A", ch: 2, mhz: 5845, note: "A Band 2" },
+      { band: "A", ch: 3, mhz: 5825, note: "A Band 3" },
+      { band: "A", ch: 4, mhz: 5805, note: "A Band 4" },
+      { band: "A", ch: 5, mhz: 5785, note: "A Band 5" },
+      { band: "A", ch: 6, mhz: 5765, note: "A Band 6" },
+      { band: "A", ch: 7, mhz: 5745, note: "A Band 7" },
+      { band: "A", ch: 8, mhz: 5725, note: "A Band 8" },
+
+      { band: "B", ch: 1, mhz: 5733, note: "B Band 1" },
+      { band: "B", ch: 2, mhz: 5752, note: "B Band 2" },
+      { band: "B", ch: 3, mhz: 5771, note: "B Band 3" },
+      { band: "B", ch: 4, mhz: 5790, note: "B Band 4" },
+      { band: "B", ch: 5, mhz: 5809, note: "B Band 5" },
+      { band: "B", ch: 6, mhz: 5828, note: "B Band 6" },
+      { band: "B", ch: 7, mhz: 5847, note: "B Band 7" },
+      { band: "B", ch: 8, mhz: 5866, note: "B Band 8" },
+
+      { band: "1.2G", ch: 1, mhz: 1080, note: "1.2GHz လှိုင်း 1 — 915MHz ထိန်းချုပ်လှိုင်းနဲ့ ဝေးအောင်ထားပါ" },
+      { band: "1.2G", ch: 2, mhz: 1120, note: "1.2GHz လှိုင်း 2" },
+      { band: "1.2G", ch: 3, mhz: 1160, note: "1.2GHz လှိုင်း 3" },
+      { band: "1.2G", ch: 4, mhz: 1200, note: "1.2GHz လှိုင်း 4" },
+      { band: "1.2G", ch: 5, mhz: 1240, note: "1.2GHz လှိုင်း 5" },
+      { band: "1.2G", ch: 6, mhz: 1280, note: "1.2GHz လှိုင်း 6" }
     ];
 
-    const DB = {
-      my: { items: GROUPS.flatMap(g => g.items.map(it => ({ cat:g.id, group:g.label.my, title:it.title, note:it.my, cmd:it.cmd }))) },
-      en: { items: GROUPS.flatMap(g => g.items.map(it => ({ cat:g.id, group:g.label.en, title:it.title, note:it.en, cmd:it.cmd }))) }
+    const BANDS = ["ALL", "R", "F", "E", "A", "B", "1.2G"];
+    let activeBand = "ALL";
+
+    const bandBtns = document.getElementById("bandBtns");
+    const listEl = document.getElementById("list");
+    const qEl = document.getElementById("q");
+    const chA = document.getElementById("chA");
+    const chB = document.getElementById("chB");
+    const diffStatus = document.getElementById("diffStatus");
+
+    function renderBandBtns() {
+      bandBtns.innerHTML = BANDS.map(b =>
+        `<button class="btn ${b === activeBand ? "active" : ""}" data-b="${b}">${b === "ALL" ? "အားလုံး" : b}</button>`
+      ).join("");
+      bandBtns.querySelectorAll(".btn").forEach(btn => {
+        btn.onclick = () => {
+          activeBand = btn.dataset.b;
+          renderBandBtns();
+          renderList();
+        };
+      });
+    }
+
+    function renderList() {
+      const q = qEl.value.trim().toLowerCase();
+      const rows = DATA.filter(d => {
+        const bandOk = activeBand === "ALL" || d.band === activeBand;
+        const textOk = !q || `${d.band}${d.ch} ${d.mhz} ${d.note}`.toLowerCase().includes(q);
+        return bandOk && textOk;
+      });
+
+      listEl.innerHTML = rows.map(d => {
+        const code = d.band === "1.2G" ? `1.2G-${d.ch}` : `${d.band}${d.ch}`;
+        return `
+          <div class="ch-card">
+            <div class="ch-top"><span class="code">${code}</span><span style="font-size:11px;color:#b0c0d6;">${d.band}</span></div>
+            <div class="mhz">${d.mhz} MHz</div>
+            <div class="note">${d.note}</div>
+            <button class="copy" onclick="copyText('${code} (${d.mhz} MHz)', this)">ကူးယူမည်</button>
+          </div>
+        `;
+      }).join("") || `<div class="note">ကိုက်ညီတဲ့ လှိုင်းနှုန်း မတွေ့ပါ။</div>`;
+    }
+
+    function fillSelects() {
+      const opts = DATA.map((d, i) => {
+        const label = d.band === "1.2G" ? `1.2G-${d.ch} (${d.mhz})` : `${d.band}${d.ch} (${d.mhz})`;
+        return `<option value="${i}">${label}</option>`;
+      }).join("");
+      chA.innerHTML = opts;
+      chB.innerHTML = opts;
+      chA.value = 0;
+      chB.value = 4;
+      updateDiff();
+    }
+
+    function updateDiff() {
+      const a = DATA[chA.value];
+      const b = DATA[chB.value];
+      if (a.band === "1.2G" || b.band === "1.2G") {
+        if (a.band !== b.band) {
+          diffStatus.innerHTML = `<span class="ok">လှိုင်းအုပ်စု ကွဲပါတယ်</span> — 5.8GHz နဲ့ 1.2GHz တိုက်ရိုက်မထပ်ပါ။`;
+          return;
+        }
+      }
+      const gap = Math.abs(a.mhz - b.mhz);
+      if (gap === 0) {
+        diffStatus.innerHTML = `<span class="warn">လှိုင်းအတိအကျ ထပ်နေတယ် (0 MHz)</span> — ရုပ်ပျက်/ပျောက်သွားနိုင်လို့ အတူမပျံပါနဲ့။`;
+      } else if (gap < 35) {
+        diffStatus.innerHTML = `<span class="warn">နီးကပ်လွန်းတယ် (${gap} MHz ကွာ)</span> — ပါဝါမြင့်ရင် ရုပ်ထွက်ဆိုးနိုင်တယ်။`;
+      } else {
+        diffStatus.innerHTML = `<span class="ok">ကွာဟမှု ကောင်းတယ် (${gap} MHz ကွာ)</span> — အနိမ့်ပါဝါကနေ စမ်းပြီး ပျံလို့ရတယ်။`;
+      }
+    }
+
+    window.copyText = async (txt, btn) => {
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      const old = btn.innerText;
+      btn.innerText = "ကူးပြီးပါပြီ";
+      setTimeout(() => (btn.innerText = old), 1000);
     };
 
-    let lang = "my";
-    const listEl = document.getElementById("list");
-    const searchEl = document.getElementById("search");
-    const catEl = document.getElementById("cat");
-    const badgeEl = document.getElementById("countBadge");
-    const toastEl = document.getElementById("toast");
+    qEl.oninput = renderList;
+    chA.onchange = updateDiff;
+    chB.onchange = updateDiff;
 
-    function renderCats() {
-      const prev = catEl.value || "all";
-      catEl.innerHTML = `<option value="all">${lang === "my" ? "All (အားလုံး)" : "All"}</option>` +
-        GROUPS.map(g => `<option value="${g.id}">${g.label[lang]}</option>`).join("");
-      catEl.value = prev;
-    }
-
-    function render() {
-      renderCats();
-      const q = searchEl.value.trim().toLowerCase();
-      const cat = catEl.value;
-      const items = DB[lang].items.filter(it =>
-        (cat === "all" || it.cat === cat) &&
-        (!q || it.title.toLowerCase().includes(q) || it.note.toLowerCase().includes(q) || it.cmd.toLowerCase().includes(q))
-      );
-      badgeEl.textContent = `${items.length} / ${DB[lang].items.length}`;
-      listEl.innerHTML = items.length ? items.map(it => `
-        <div class="card">
-          <div>
-            <div class="meta">${it.group}</div>
-            <div class="title">${it.title}</div>
-            <div class="note">${it.note}</div>
-            <code>${it.cmd}</code>
-          </div>
-          <button class="copy" onclick="copyCmd('${it.cmd.replace(/'/g, "\\'")}')">Copy</button>
-        </div>
-      `).join("") : "<p>No match</p>";
-    }
-
-    function copyCmd(cmd) {
-      navigator.clipboard?.writeText(cmd);
-      toastEl.style.display = "block";
-      setTimeout(() => toastEl.style.display = "none", 1200);
-    }
-
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      };
-    });
-
-    function calcPack() {
-      const s = Number(document.getElementById("cells").value) || 0;
-      const v = Number(document.getElementById("perCell").value) || 0;
-      document.getElementById("packOut").textContent = `Pack: ${(s * v).toFixed(2)}V | Max: ${(s * 4.2).toFixed(2)}V`;
-    }
-
-    document.getElementById("langBtn").onclick = () => { lang = lang === "my" ? "en" : "my"; render(); };
-    searchEl.oninput = render;
-    catEl.onchange = render;
-    document.getElementById("cells").oninput = calcPack;
-    document.getElementById("perCell").oninput = calcPack;
-    calcPack();
-    render();
+    renderBandBtns();
+    fillSelects();
+    renderList();
   </script>
 </body>
 </html>
