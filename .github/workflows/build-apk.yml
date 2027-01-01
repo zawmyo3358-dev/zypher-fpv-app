@@ -23,7 +23,8 @@ jobs:
           cp index.html www/index.html
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Zypher FPV" "com.zypher.fpvfieldkit" --web-dir www
+          npx cap init "Zypher Fix" "com.zypher.fpv.fix" --web-dir www
+
           npx cap add android
           npx cap sync android
       - name: Build Debug APK
