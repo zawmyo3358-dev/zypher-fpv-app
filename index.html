@@ -1,348 +1,267 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="my">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zypher FPV Field Kit — 5.8GHz & 1.2GHz VTX Guide</title>
-<style>
-  :root {
-    --bg: #0b1017;
-    --panel: #121b26;
-    --card: #172230;
-    --border: #2a3c52;
-    --text: #eaf1f8;
-    --muted: #b2c3d6;
-    --accent: #38bdf8;
-    --ok: #22c55e;
-    --warn: #f59e0b;
-    --bad: #ef4444;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding: 16px;
-    line-height: 1.65;
-  }
-  h1 { margin: 0 0 6px; font-size: 21px; }
-  .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-  .tab-btn {
-    background: var(--panel);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background: var(--accent);
-    color: #061018;
-    border-color: var(--accent);
-  }
-  .field-guide {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 16px;
-  }
-  .field-guide h2 {
-    margin: 0 0 8px;
-    font-size: 16px;
-    color: var(--accent);
-  }
-  .guide-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 10px;
-  }
-  .guide-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .guide-box strong { color: var(--text); display: block; margin-bottom: 4px; }
-  .checker {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 18px;
-  }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  select {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 14px;
-  }
-  .result {
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    font-size: 14px;
-    background: var(--card);
-  }
-  .ok { border-color: var(--ok); color: #86efac; }
-  .warn { border-color: var(--warn); color: #fde68a; }
-  .bad { border-color: var(--bad); color: #fca5a5; }
-  .band-title {
-    margin: 22px 0 10px;
-    font-size: 17px;
-    color: var(--accent);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 5px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-    gap: 12px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 8px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    padding-bottom: 6px;
-  }
-  .code { font-weight: 700; font-size: 16px; color: #fff; }
-  .mhz { font-size: 13px; color: var(--accent); font-weight: 600; }
-  .line { font-size: 13px; color: var(--muted); margin-top: 6px; }
-  .line strong { color: var(--text); }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zypher FPV Field Kit</title>
+  <style>
+    :root {
+      --bg: #07121b;
+      --panel: #0d1d2b;
+      --card: #122638;
+      --border: #1e3d56;
+      --text: #e6f1f8;
+      --muted: #8aa5ba;
+      --accent: #00d2e6;
+      --ok: #5ee62e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.5;
+    }
+    .header {
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: 22px; }
+    .pills { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+    }
+    .lang { background: var(--card); color: var(--ok); border: 1px solid var(--border); }
+    .count { background: var(--ok); color: #07121b; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #05121a;
+      border-color: var(--accent);
+    }
+    .search, .select {
+      width: 100%;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .cat { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .cmd-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .cmd { font-size: 19px; font-weight: 700; color: #38bdf8; margin: 4px 0; }
+    .copy {
+      background: var(--accent);
+      color: #05121a;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .desc { color: var(--text); font-size: 14px; margin: 6px 0 10px; }
+    .tag {
+      display: inline-block;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-family: monospace;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .chk-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .out { font-size: 16px; font-weight: 700; color: var(--ok); margin-top: 8px; }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ok);
+      color: #07121b;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: none;
+    }
+  </style>
 </head>
 <body>
-  <h1>Zypher FPV Field Kit — 5.8GHz &amp; 1.2GHz VTX ဇယား</h1>
-  <div class="sub">Band နှစ်မျိုးလုံးအတွက် ရွေးသင့်ရခြင်းနှင့် သုံးသင့်ပုံ / သတိပြုရန် အသေးစိတ် ရှင်းလင်းချက်</div>
-
-  <div class="field-guide">
-    <h2>ကွင်းဆင်းမတိုင်မီ အခြေခံ သတိပြုချက်များ</h2>
-    <div class="guide-grid">
-      <div class="guide-box">
-        <strong>Power (mW) နဲ့ Bleed / အပူ</strong>
-        25mW–200mW က ဘေးလှိုင်းကို ထိခိုက်မှုနည်းပြီး bench/close check အတွက် ကောင်းတယ်။ 1W–5W (3W/5W VTX) သုံးရင် side-lobe bleed ကြီးလို့ ဘေးကပ်လှိုင်းတွေကို ချက်ချင်းဖုံးနိုင်ပြီး cooling airflow မရှိရင် VTX ပျက်နိုင်တယ်။
-      </div>
-      <div class="guide-box">
-        <strong>Antenna Polarity (LHCP / RHCP) &amp; SWR</strong>
-        Drone VTX နဲ့ Goggles/VRX မှာ RHCP ဆိုရင် RHCP၊ LHCP ဆိုရင် LHCP တူညီရမယ်။ Antenna မတပ်ဘဲ power မဖွင့်ပါနဲ့ (SWR မြင့်ပြီး PA stage လောင်နိုင်တယ်)။
-      </div>
-      <div class="guide-box">
-        <strong>1.2GHz LPF &amp; Harmonic သတိ</strong>
-        1.2GHz VTX သုံးရင် Low-Pass Filter (LPF) ခံထားဖို့ အရေးကြီးတယ်။ 915MHz ELRS/Crossfire 2nd harmonic (~1830MHz) နဲ့ 2.4GHz link တွေနဲ့ receiver placement ခွဲထားပါ။
-      </div>
-      <div class="guide-box">
-        <strong>A Band / B Band Legacy မှတ်စု</strong>
-        A နဲ့ B band တွေက ရှေး analog receiver စနစ်ဟောင်းတွေအတွက် ကျန်နေတဲ့ ဇယားတွေဖြစ်ပြီး R3/R4/R5/R6 နဲ့ MHz အလွန်ကပ်နေလို့ group flying မှာ ရှောင်ပါ။
-      </div>
+  <div class="header">
+    <h1>Zypher FPV Field Kit</h1>
+    <div class="pills">
+      <button id="langBtn" class="pill lang">EN / မြန်မာ</button>
+      <span id="countBadge" class="pill count">59 / 59</span>
     </div>
   </div>
 
   <div class="tabs">
-    <button id="tab58" class="tab-btn active" type="button">5.8GHz (40 CH)</button>
-    <button id="tab12" class="tab-btn" type="button">1.2GHz (8 CH)</button>
+    <button class="tab active" data-tab="fix">1. Fix &amp; CLI</button>
+    <button class="tab" data-tab="chk">2. Checklist</button>
+    <button class="tab" data-tab="bat">3. Battery Calc</button>
   </div>
 
-  <div class="checker">
-    <div class="row">
-      <label for="chA">လှိုင်း ၁:</label>
-      <select id="chA"></select>
-      <label for="chB">လှိုင်း ၂:</label>
-      <select id="chB"></select>
+  <section id="fix" class="panel active">
+    <input id="searchBox" class="search" placeholder="Search: status, serial, gps, vtx, servo..." />
+    <select id="catSelect" class="select">
+      <option value="all">All (အားလုံး)</option>
+      <option value="arm">ARM / DIAGNOSTICS</option>
+      <option value="vtx">VTX / VIDEO</option>
+      <option value="rx">RX / FAILSAFE</option>
+      <option value="gps">GPS / RESCUE</option>
+    </select>
+    <div id="cmdList"></div>
+  </section>
+
+  <section id="chk" class="panel">
+    <label class="chk-item"><input type="checkbox" class="c" /> Props &amp; Motor Spin Check</label>
+    <label class="chk-item"><input type="checkbox" class="c" /> Battery Voltage &amp; Balance</label>
+    <label class="chk-item"><input type="checkbox" class="c" /> ELRS / Crossfire Telemetry Lock</label>
+    <label class="chk-item"><input type="checkbox" class="c" /> VTX Antenna Tight &amp; Cooling</label>
+    <label class="chk-item"><input type="checkbox" class="c" /> GPS 3D Lock &amp; Home Point</label>
+    <label class="chk-item"><input type="checkbox" class="c" /> Failsafe &amp; Disarm Switch Test</label>
+  </section>
+
+  <section id="bat" class="panel">
+    <div class="card">
+      <div class="row2">
+        <div>
+          <label>Cells (S)</label>
+          <input id="cells" class="search" type="number" value="6" min="1" max="12" />
+        </div>
+        <div>
+          <label>Capacity (mAh)</label>
+          <input id="mah" class="search" type="number" value="10000" min="100" step="100" />
+        </div>
+      </div>
+      <label>Avg Current (A)</label>
+      <input id="amps" class="search" type="number" value="25" min="1" />
+      <div id="batOut" class="out">Est. Hover/Cruise: ~24.0 min</div>
     </div>
-    <div id="checkResult" class="result">လှိုင်းနှစ်ခုကို ရွေးချယ်ပြီး ယှဉ်စစ်ပါ။</div>
-  </div>
+  </section>
 
-  <div id="bandsContainer"></div>
+  <div id="toast" class="toast">Copied</div>
 
-<script>
-const BANDS_58 = [
-  {
-    name: "Raceband (R1 – R8)",
-    items: [
-      { code: "R1", mhz: 5658, why: "5.8GHz Raceband ရဲ့ အစပိုင်းလှိုင်းဖြစ်ပြီး R5/R6 နဲ့ MHz အကွာအဝေး ကြီးမားလို့ multi-drone ခွဲပျံရာမှာ ကြားခံနေရာ ကောင်းမွန်တယ်။", use: "အဖော်နဲ့ ခွဲပျံတဲ့အခါ သုံးပါ။ Antenna SWR/tuning ကောင်းမှ အစွန်းကျမှု နည်းတယ်။ E3 (5665) နဲ့ မတွဲပါနဲ့၊ 3W–5W power မှာ side-lobe bleed သတိထားပါ။" },
-      { code: "R2", mhz: 5695, why: "R1 နဲ့ R3 ကြားမှာ ကျရောက်လို့ 2–3 စီး ခွဲပျံရာမှာ spacing ညှိဖို့ အဆင်ပြေပြီး receiver ဖမ်းအား မျှတတယ်။", use: "အုပ်စုလိုက်ပျံတဲ့အခါ အောက်ပိုင်း/အလယ် ညှိရန် သုံးပါ။ E1 (5705) ရှိရင် distance ခွဲပြီး power လျှော့ပါ။" },
-      { code: "R3", mhz: 5732, why: "FPV race နဲ့ group flying မှာ VTX/VRX firmware နှင့် antenna support အကောင်းဆုံး ဖြစ်တဲ့ စံလှိုင်း။", use: "အများနဲ့ ပျံတဲ့အခါ ပုံမှန်ရွေးနိုင်တယ်။ B1 (5733) နဲ့ A8 (5725) တို့နဲ့ အတူမသုံးပါနဲ့၊ F1 (5740) ရှိရင်လည်း ရှောင်ပါ။" },
-      { code: "R4", mhz: 5769, why: "5.8GHz band ရဲ့ အလယ်ပိုင်းနား ကျလို့ signal မျှတမှု ကောင်းပြီး antenna efficiency ညီတယ်။", use: "General / freestyle flying အတွက် သင့်တော်တယ်။ B3 (5771) နဲ့ A6 (5765) ကို ရှောင်ပြီး F2 (5760) နဲ့ အနီးကပ် မပျံပါနဲ့။" },
-      { code: "R5", mhz: 5806, why: "Band အလယ်-အထက်ပိုင်းမှာ ရှိလို့ antenna response ညီပြီး field မှာ မှတ်ရလွယ်ကူတယ်။", use: "ကိုယ်ပိုင်စမ်းသပ်မှုနဲ့ ခွဲပျံမှုတွေမှာ သုံးများတယ်။ F4 (5800), A4 (5805), B5 (5809) နဲ့ ကပ်လို့ power မြင့်ရင် bleed ဖြစ်နိုင်တယ်။" },
-      { code: "R6", mhz: 5843, why: "R1/R2/R3 နဲ့ ဝေးလို့ နှစ်စီးခွဲ/အုပ်စု ပျံရာမှာ channel separation ကောင်းမွန်တယ်။", use: "R1/R3 သုံးနေချိန် တွဲသုံးနိုင်တယ်။ F6 (5840), A2 (5845), B7 (5847) တို့နဲ့ overlap ဖြစ်နိုင်လို့ ရှောင်ပါ။" },
-      { code: "R7", mhz: 5880, why: "အထက်ပိုင်းဘက် ကျလို့ အောက်ပိုင်းလှိုင်းတွေနဲ့ ခွဲခြားရလွယ်ပြီး open area မှာ ရွေးချယ်စရာ တစ်ခုဖြစ်တယ်။", use: "Long-range/open area မှာ သုံးနိုင်တယ်။ F8 (5880) နဲ့ frequency တူနေလို့ ခွဲမသုံးသင့်၊ E5 (5885) နဲ့လည်း ကပ်တယ်။" },
-      { code: "R8", mhz: 5917, why: "အထက်စွန်းနား လှိုင်းဖြစ်ပြီး crowded band ထဲက လွတ်တဲ့နေရာ ရှာဖို့ ရွေးချယ်နိုင်တယ်။", use: "VTX, antenna နဲ့ goggles က 5917 MHz ကို clean support လုပ်ကြောင်း အရင်စစ်ပြီးမှ သုံးပါ။" }
-    ]
-  },
-  {
-    name: "Fatshark (F1 – F8)",
-    items: [
-      { code: "F1", mhz: 5740, why: "Analog goggles/VRX အဟောင်းတွေနဲ့ compatibility ကောင်းမွန်တဲ့ လှိုင်းဖြစ်တယ်။", use: "Legacy gear စစ်ဆေးရာမှာ သုံးပါ။ R3 (5732) နဲ့ နီးလို့ group flying မှာ ရှောင်ပါ။" },
-      { code: "F2", mhz: 5760, why: "R4 (5769) နဲ့ နီးပေမဲ့ bench/field ကြားလှိုင်းအနေနဲ့ စစ်ဆေးရန် သုံးနိုင်တယ်။", use: "တစ်ယောက်တည်း/bench-to-field check မှာ သုံးပါ။ R4 နဲ့ အနီးကပ် မပျံပါနဲ့။" },
-      { code: "F3", mhz: 5780, why: "5.8GHz အလယ်ပိုင်းနား ကျလို့ ဘေးထွက်ဆုံးရှုံးမှု နည်းပါးတယ်။", use: "General flying အတွက် ကောင်းတယ်။ B4 (5790) နဲ့ A5 (5785) ရှိရင် guard band ထားပါ။" },
-      { code: "F4", mhz: 5800, why: "R5 (5806) နားမှာ ရှိပြီး analog setup တွေနဲ့ ကိုက်ညီတယ်။", use: "R5 သုံးသူမရှိတဲ့ နေရာ/အချိန်မှာ သုံးပါ။ Power မြင့်လွန်းရင် bleed ဖြစ်နိုင်တယ်။" },
-      { code: "F5", mhz: 5820, why: "အလယ်-အထက်ပိုင်း လှိုင်းဖြစ်ပြီး စမ်းသပ်ပျံဖို့ အဆင်ပြေတယ်။", use: "ကိုယ်ပိုင် flight test မှာ သုံးပါ။ A3 (5825) နဲ့ B6 (5828) တို့နဲ့ နီးလို့ ခွဲပျံရာမှာ သတိထားပါ။" },
-      { code: "F6", mhz: 5840, why: "R6 (5843) နဲ့ အလွန်ကပ်နေပေမဲ့ Fatshark band ထဲမှာ ရှိတယ်။", use: "လှိုင်းရှင်းတဲ့နေရာမှာပဲ သုံးပါ။ R6/A2/B7 သုံးနေချိန် ရှောင်ပါ။" },
-      { code: "F7", mhz: 5860, why: "အထက်ပိုင်းဘက် ရောက်လို့ R1/R2 နဲ့ distance ခွဲပျံရန် ကောင်းတယ်။", use: "အောက်ပိုင်း channel တွေနဲ့ တွဲသုံးနိုင်တယ်။ A1 (5865) နဲ့ B8 (5866) ရှိရင် သတိထားပါ။" },
-      { code: "F8", mhz: 5880, why: "R7 (5880) နဲ့ frequency တူပြီး အထက်ပိုင်း range စစ်ရန် သုံးတယ်။", use: "R7 သုံးနေချိန် လုံးဝမသုံးပါနဲ့။ E5 (5885) နဲ့လည်း အလွန်ကပ်တယ်။" }
-    ]
-  },
-  {
-    name: "E Band (E1 – E8)",
-    items: [
-      { code: "E1", mhz: 5705, why: "E-band အောက်ပိုင်း compatibility စစ်ရန် ရွေးနိုင်တယ်။", use: "R2 (5695) နဲ့ နီးလို့ ခွဲပျံရာမှာ distance ထားပြီး power လျှော့သုံးပါ။" },
-      { code: "E2", mhz: 5685, why: "R1 နဲ့ R2 ကြားမှာ ရှိလို့ ကြားခံလှိုင်းအဖြစ် ကြည့်နိုင်တယ်။", use: "Interference ဖြစ်လွယ်လို့ race/group ထဲ မသုံးသင့်ပါ။" },
-      { code: "E3", mhz: 5665, why: "R1 (5658) နဲ့ အလွန်နီးလို့ သီးသန့်စစ်ဆေးမှုအတွက်သာ ရှိတယ်။", use: "R1 သုံးနေချိန် လုံးဝရှောင်ပါ။" },
-      { code: "E4", mhz: 5645, why: "အောက်ဆုံးစွန်း လှိုင်းဖြစ်လို့ standard band ပြည့်နေချိန် ကြည့်နိုင်တယ်။", use: "Antenna SWR ကောင်းမှသာ သုံးပါ။ တချို့ VTX/VRX တွေမှာ ညံ့နိုင်တယ်။" },
-      { code: "E5", mhz: 5885, why: "F8/R7 (5880) နဲ့ ကပ်နေပေမဲ့ E-band test အတွက် သုံးနိုင်တယ်။", use: "ကိုယ်ပိုင်စမ်းသပ်မှုမှာပဲ သုံးပါ။" },
-      { code: "E6", mhz: 5905, why: "အထက်စွန်းနား ကျလို့ အောက်ပိုင်း/အလယ် လှိုင်းတွေနဲ့ ဝေးတယ်။", use: "Hardware support ရှိပြီး ရှင်းတဲ့နေရာမှာ သုံးပါ။" },
-      { code: "E7", mhz: 5925, why: "အလွန်မြင့်တဲ့ frequency ဖြစ်လို့ standard band ရှုပ်နေချိန် ကြည့်နိုင်တယ်။", use: "VTX နဲ့ antenna က 5925 MHz ကို clean support လုပ်မှ သုံးပါ။" },
-      { code: "E8", mhz: 5945, why: "အစွန်းဆုံးလှိုင်းဖြစ်ပြီး ဒေသစည်းမျဉ်းနဲ့ gear ကန့်သတ်ချက် ရှိတယ်။", use: "Legal limit နဲ့ hardware ကိုက်ညီမှသာ သုံးပါ။" }
-    ]
-  },
-  {
-    name: "A Band (A1 – A8)",
-    items: [
-      { code: "A1", mhz: 5865, why: "Legacy A-band အထက်ပိုင်းဖြစ်ပြီး F7 (5860) နားမှာ ရှိတယ်။", use: "F7/B8 ရှိရင် ရှောင်ပါ။ Older gear test အတွက်ပဲ သုံးပါ။" },
-      { code: "A2", mhz: 5845, why: "R6 (5843) နဲ့ အလွန်ကပ်နေတဲ့ legacy channel ဖြစ်တယ်။", use: "Group flying မှာ မသုံးပါနဲ့။" },
-      { code: "A3", mhz: 5825, why: "F5 (5820) နဲ့ နီးလို့ older receiver compatibility စစ်ရန် သုံးတယ်။", use: "F5/B6 နဲ့ အတူမသုံးသင့်။" },
-      { code: "A4", mhz: 5805, why: "R5 (5806) နဲ့ ထပ်တူနီးပါး ဖြစ်နေတယ်။", use: "R5 ရှိရင် လုံးဝမသုံးပါနဲ့။" },
-      { code: "A5", mhz: 5785, why: "F3 (5780) နားက legacy channel ဖြစ်တယ်။", use: "Guard band သတိထားပြီး စမ်းသပ်ရန် သုံးပါ။" },
-      { code: "A6", mhz: 5765, why: "R4 (5769) နဲ့ ကပ်နေလို့ ကြားခံစစ်ဆေးရန်သာ သင့်တယ်။", use: "R4 ရှိရင် ရှောင်ပါ။" },
-      { code: "A7", mhz: 5745, why: "F1 (5740) နဲ့ R3 (5732) ကြားက legacy channel ဖြစ်တယ်။", use: "Older VTX/VRX compatibility စစ်တဲ့အခါ သုံးပါ။" },
-      { code: "A8", mhz: 5725, why: "R3 (5732) နဲ့ ကပ်နေတဲ့ အောက်ပိုင်း legacy channel ဖြစ်တယ်။", use: "Legacy gear စစ်ဆေးမှုမှာပဲ သုံးပါ။" }
-    ]
-  },
-  {
-    name: "B Band (B1 – B8)",
-    items: [
-      { code: "B1", mhz: 5733, why: "R3 (5732) နဲ့ ထပ်တူနီးပါး ဖြစ်နေတဲ့ B-band channel။", use: "R3 ရှိရင် လုံးဝမသုံးပါနဲ့။" },
-      { code: "B2", mhz: 5752, why: "A7 (5745) နဲ့ နီးပြီး older receivers မှာ ကြည့်နိုင်တယ်။", use: "Group flying မှာ ရှောင်ပါ။" },
-      { code: "B3", mhz: 5771, why: "R4 (5769) နဲ့ အလွန်ကပ်နေတယ်။", use: "R4 ရှိရင် မသုံးပါနဲ့။" },
-      { code: "B4", mhz: 5790, why: "F3 (5780) နဲ့ R5 (5806) ကြားမှာ ရှိတယ်။", use: "Guard band ထားပြီး ကိုယ်ပိုင်စမ်းသပ်မှုမှာပဲ သုံးပါ။" },
-      { code: "B5", mhz: 5809, why: "R5 (5806) နဲ့ နီးလို့ bleed ဖြစ်နိုင်တယ်။", use: "R5 သုံးနေချိန် ရှောင်ပါ။" },
-      { code: "B6", mhz: 5828, why: "F5 (5820) နားမှာ ရှိတယ်။", use: "သီးသန့်စမ်းသပ်မှုအတွက်သာ သုံးပါ။" },
-      { code: "B7", mhz: 5847, why: "R6 (5843) နဲ့ ကပ်နေတယ်။", use: "R6/F6/A2 ရှိရင် ရှောင်ပါ။" },
-      { code: "B8", mhz: 5866, why: "F7 (5860) / A1 (5865) နားမှာ ရှိတယ်။", use: "Distance ခွဲပြီး စမ်းသပ်ရန်သာ သုံးပါ။" }
-    ]
-  }
-];
+  <script>
+    const ITEMS = [
+      { cat: "arm", label: "ARM / DIAGNOSTICS", cmd: "status", my: "ဘာလုပ်ဖို့: FC အလုပ်လုပ်နေလား၊ CPU ဝန်ပိနေလား၊ arm မရစေတဲ့ flag ဘာတက်နေလဲ တစ်နေရာတည်း စစ်ဖို့ (USB ဖြုတ်ပြီး smoke stopper/battery နဲ့ စစ်ချိန်အသုံး များတယ်)။", en: "Check FC state, CPU load, and active arming flags." },
+      { cat: "arm", label: "ARM / DIAGNOSTICS", cmd: "tasks", my: "ဘာလုပ်ဖို့: Gyro, PID, RX, GPS loop တွေ နှေးနေလား၊ CPU overload ကြောင့် lag/failsafe ဖြစ်နေလား စစ်ဖို့။", en: "Inspect loop times and CPU load for Gyro, PID, RX, and GPS." },
+      { cat: "rx", label: "RX / FAILSAFE", cmd: "get failsafe", my: "ဘာလုပ်ဖို့: Failsafe procedure, delay, RTH/Drop setting မှန်မမှန် စစ်ဖို့။", en: "Verify failsafe procedure, delays, and rescue settings." },
+      { cat: "vtx", label: "VTX / VIDEO", cmd: "vtx", my: "ဘာလုပ်ဖို့: VTX band, channel, power, pitmode လက်ရှိအခြေအနေ ကြည့်ဖို့။", en: "Display current VTX band, channel, power, and pit-mode." },
+      { cat: "gps", label: "GPS / RESCUE", cmd: "gpspassthrough", my: "ဘာလုပ်ဖို့: GPS module fix/baud ကို u-center မှတစ်ဆင့် တိုက်ရိုက်စစ်ဖို့။", en: "Bridge USB to GPS UART for direct diagnostics." }
+    ];
 
-const BANDS_12 = [
-  {
-    name: "1.2GHz Long-Range Band (CH1 – CH8)",
-    items: [
-      { code: "CH1", mhz: 1080, why: "Band အောက်စွန်းဖြစ်ပြီး သစ်ပင်/တောင်ကုန်း ကြားထဲ diffraction ကောင်းမွန်တယ်။", use: "Low-pass filter (LPF) နဲ့ antenna tuned ဖြစ်မှ သုံးပါ။ 915MHz ELRS/Crossfire harmonic ရှိရင် စစ်ပြီး CH2 နဲ့ ကပ်မသုံးပါနဲ့။" },
-      { code: "CH2", mhz: 1120, why: "CH1 ထက် နည်းနည်းမြင့်ပြီး 1.2GHz long-range cruising အတွက် မျှတတယ်။", use: "ကိုယ်ပိုင် long-range flight မှာ သုံးနိုင်တယ်။ ဘေးကပ် CH1/CH3 နဲ့ distance ထားပြီး power သတိပြုပါ။" },
-      { code: "CH3", mhz: 1160, why: "1.2GHz အလယ်-အောက်ပိုင်းဖြစ်လို့ receiver sensitivity ညီမျှတယ်။", use: "General 1.2GHz flying အတွက် ကောင်းတယ်။ LPF နှင့် 1.2GHz antenna polarity တူညီပါစေ။" },
-      { code: "CH4", mhz: 1200, why: "1.2GHz band ရဲ့ အလယ်ပိုင်းကျလို့ antenna/filter performance အကောင်းဆုံး ဖြစ်တတ်တယ်။", use: "ပထမဆုံး 1.2GHz setup စမ်းတဲ့အခါ ရွေးသင့်တဲ့ လှိုင်း။" },
-      { code: "CH5", mhz: 1240, why: "အလယ်-အထက်ပိုင်းဖြစ်ပြီး နှစ်စီးခွဲပျံရာမှာ CH1/CH2 နဲ့ ခွဲရလွယ်တယ်။", use: "Long-range/fixed-wing ဒါမှမဟုတ် 15-inch cruiser တွေမှာ သုံးနိုင်တယ်။" },
-      { code: "CH6", mhz: 1280, why: "အထက်ပိုင်းဘက် ရောက်လို့ အောက်ပိုင်း noise တွေနဲ့ ဝေးတယ်။", use: "ရှင်းတဲ့နေရာမှာ range စစ်ဖို့ သုံးပါ။" },
-      { code: "CH7", mhz: 1320, why: "Band အထက်စွန်းနားဖြစ်ပြီး crowded 1.2GHz မှာ လွတ်တဲ့နေရာ ရှာဖို့ ရွေးတယ်။", use: "VTX နဲ့ VRX က 1320 MHz ကို clean support လုပ်ကြောင်း အရင်စစ်ပါ။" },
-      { code: "CH8", mhz: 1360, why: "အစွန်းဆုံးလှိုင်းဖြစ်လို့ ဒေသစည်းမျဉ်းနဲ့ hardware ကန့်သတ်ချက် အများဆုံး ရှိတယ်။", use: "Legal/region limit နဲ့ SWR ကောင်းမှသာ သုံးပါ။" }
-    ]
-  }
-];
+    let lang = "my";
+    const cmdList = document.getElementById("cmdList");
+    const searchBox = document.getElementById("searchBox");
+    const catSelect = document.getElementById("catSelect");
+    const toast = document.getElementById("toast");
 
-let currentMode = "58";
-const tab58 = document.getElementById("tab58");
-const tab12 = document.getElementById("tab12");
-const selA = document.getElementById("chA");
-const selB = document.getElementById("chB");
-const container = document.getElementById("bandsContainer");
-const result = document.getElementById("checkResult");
-let activeList = [];
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => (toast.style.display = "none"), 1400);
+    }
 
-function renderMode(mode) {
-  currentMode = mode;
-  tab58.classList.toggle("active", mode === "58");
-  tab12.classList.toggle("active", mode === "12");
+    function render() {
+      const q = searchBox.value.trim().toLowerCase();
+      const cat = catSelect.value;
+      const filtered = ITEMS.filter(x =>
+        (cat === "all" || x.cat === cat) &&
+        (!q || x.cmd.toLowerCase().includes(q) || x.my.toLowerCase().includes(q) || x.en.toLowerCase().includes(q))
+      );
+      cmdList.innerHTML = filtered.map(x => `
+        <div class="card">
+          <div class="cat">${x.label}</div>
+          <div class="cmd-row">
+            <div class="cmd">${x.cmd}</div>
+            <button class="copy" data-cmd="${x.cmd}">Copy</button>
+          </div>
+          <div class="desc">${lang === "my" ? x.my : x.en}</div>
+          <span class="tag">${x.cmd}</span>
+        </div>
+      `).join("");
 
-  const bands = mode === "58" ? BANDS_58 : BANDS_12;
-  activeList = bands.flatMap(b => b.items);
+      document.querySelectorAll(".copy").forEach(btn => {
+        btn.onclick = async () => {
+          try { await navigator.clipboard.writeText(btn.dataset.cmd); } catch {}
+          showToast("Copied: " + btn.dataset.cmd);
+        };
+      });
+    }
 
-  selA.innerHTML = "";
-  selB.innerHTML = "";
-  activeList.forEach((c, idx) => {
-    const label = `${c.code} — ${c.mhz} MHz`;
-    selA.add(new Option(label, idx));
-    selB.add(new Option(label, idx));
-  });
+    document.getElementById("langBtn").onclick = () => {
+      lang = lang === "my" ? "en" : "my";
+      render();
+    };
+    searchBox.oninput = render;
+    catSelect.onchange = render;
 
-  if (mode === "58") {
-    selA.value = 0;
-    selB.value = 4;
-  } else {
-    selA.value = 0;
-    selB.value = 3;
-  }
-
-  container.innerHTML = "";
-  bands.forEach(band => {
-    const h = document.createElement("div");
-    h.className = "band-title";
-    h.textContent = band.name;
-    container.appendChild(h);
-
-    const g = document.createElement("div");
-    g.className = "grid";
-    band.items.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML =
-        `<div class="top"><span class="code">${item.code}</span><span class="mhz">${item.mhz} MHz</span></div>` +
-        `<div class="line"><strong>ရွေးသင့်ရခြင်း:</strong> ${item.why}</div>` +
-        `<div class="line"><strong>သုံးသင့်ပုံ / သတိ:</strong> ${item.use}</div>`;
-      g.appendChild(card);
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      };
     });
-    container.appendChild(g);
-  });
 
-  updateCheck();
-}
+    function calcBat() {
+      const mah = Math.max(100, Number(document.getElementById("mah").value) || 0);
+      const amps = Math.max(1, Number(document.getElementById("amps").value) || 1);
+      const mins = ((mah / 1000) / amps) * 60 * 0.8;
+      document.getElementById("batOut").textContent = `Est. Flight (80%): ~${mins.toFixed(1)} min`;
+    }
+    ["cells", "mah", "amps"].forEach(id => document.getElementById(id).oninput = calcBat);
 
-function updateCheck() {
-  const a = activeList[selA.value];
-  const b = activeList[selB.value];
-  const diff = Math.abs(a.mhz - b.mhz);
-  const minSafe = currentMode === "58" ? 40 : 80;
-  const minWarn = currentMode === "58" ? 25 : 40;
-
-  result.className = "result";
-  if (diff === 0) {
-    result.classList.add("bad");
-    result.textContent = `လှိုင်းတူနေတယ် (${diff} MHz ကွာ) — အတူလုံးဝ မပျံသင့်ပါ။`;
-  } else if (diff < minWarn) {
-    result.classList.add("bad");
-    result.textContent = `အရမ်းကပ်နေတယ် (${diff} MHz ကွာ) — interference / bleed ဖြစ်နိုင်ခြေ များတယ်။`;
-  } else if (diff < minSafe) {
-    result.classList.add("warn");
-    result.textContent = `သတိထားရမယ် (${diff} MHz ကွာ) — power လျှော့ပြီး distance ခွဲပျံပါ။`;
-  } else {
-    result.classList.add("ok");
-    result.textContent = `ကောင်းမွန်တယ် (${diff} MHz ကွာ) — ခွဲပျံရန် သင့်တော်တယ်။`;
-  }
-}
-
-tab58.addEventListener("click", () => renderMode("58"));
-tab12.addEventListener("click", () => renderMode("12"));
-selA.addEventListener("change", updateCheck);
-selB.addEventListener("change", updateCheck);
-
-renderMode("58");
-</script>
+    render();
+    calcBat();
+  </script>
 </body>
 </html>
